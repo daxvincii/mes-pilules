@@ -29,6 +29,7 @@ button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .next{border-color:var(--hot);border-width:4px}
 #ask{border:3px solid var(--hot);border-radius:16px;padding:14px;margin-block:0 12px}#ask p{margin:0 0 10px;font-weight:700}
 #ask button{font:700 16px Nunito,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--act);background:none;color:inherit;margin-inline-end:8px;cursor:pointer}
+#share{display:block;width:100%;max-width:680px;margin:14px auto 0;min-height:54px;border:0;border-radius:16px;background:#ffd447;color:#17204d;font:900 18px Nunito,system-ui,sans-serif;cursor:pointer}
 #warn{background:#ffd447;color:#17204d;border-radius:12px;padding:12px;font-weight:700;margin-block:16px 0}
 ul{padding-left:20px;margin-block:8px 0}li{margin-bottom:8px}.foot{color:var(--soft);font-size:15px;padding-block:18px 40px;margin-block:0}
 </style>
@@ -39,6 +40,7 @@ ul{padding-left:20px;margin-block:8px 0}li{margin-bottom:8px}.foot{color:var(--s
 <h2 id="title"></h2><p id="count" aria-live="polite"></p>
 <div id="ask" hidden><p id="askt"></p><button id="yes">Oui</button><button id="no">Non</button></div>
 <div id="list"></div>
+<button id="share">Envoyer ma journée par texto</button>
 <h2>À savoir</h2>
 <ul>
 <li><b>Tetra :</b> pas de lait, produits laitiers, antiacide, calcium, fer, magnésium ou zinc à moins de 2 heures. Grand verre d'eau. Ne pas se coucher pendant au moins 30 minutes. À éviter pendant une grossesse.</li>
@@ -47,7 +49,7 @@ ul{padding-left:20px;margin-block:8px 0}li{margin-bottom:8px}.foot{color:var(--s
 <li><b>Dose oubliée :</b> la prendre dès qu'on y pense, sauf s'il est presque l'heure de la suivante. Ne jamais doubler.</li>
 <li><b>À confirmer avec le pharmacien :</b> le Tetra avec les repas. Le feuillet général dit « à jeun ». L'étiquette de la pharmacie passe avant cette page.</li>
 </ul>
-<p class="foot">Les coches restent seulement sur ce téléphone, dans ce navigateur. Cette page ne sonne pas : les rappels viennent du calendrier ou des alarmes.</p>
+<p class="foot">Les coches restent seulement sur ce téléphone, sauf si tu touches « Envoyer ma journée ». Cette page ne sonne pas : les rappels viennent du calendrier ou des alarmes.</p>
 </main>
 <script>
 {
@@ -78,6 +80,8 @@ $('days').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.d;
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=+b.dataset.s,q=k(cur,s),early=(Date.now()-day(cur))/36e5<S[s][1]-1;
  if(st[q]||early){pend={s};$('askt').textContent=st[q]?`Enlever la coche de ${S[s][0]} ?`:`Cette prise est prévue plus tard, à ${S[s][0]}. La cocher quand même ?`;draw();$('ask').scrollIntoView({block:'center'});$('yes').focus()}else flip(s)};
 $('yes').onclick=()=>pend&&flip(pend.s);$('no').onclick=()=>{pend=null;draw()};
+const resume=()=>{const l=day(cur).toLocaleDateString('fr-CA',{weekday:'long',day:'numeric',month:'long'});return `Mes pilules, ${l} : ${done(cur)} sur 9\n`+S.map((x,s)=>{const t=st[k(cur,s)];return `${t?'✅':'⬜'} ${x[0]} : ${x[2]}${t?` (coché à ${hm(+t)})`:''}`}).join('\n')};
+$('share').onclick=async()=>{load();draw();const text=resume();if(navigator.share){try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}}location.href='sms:?&body='+encodeURIComponent(text)};
 const tick=()=>{const t=now();if(t!==today){if(cur===today)cur=Math.min(N-1,Math.max(0,t));today=t}if(!pend){load();draw()}};
 document.addEventListener('visibilitychange',()=>document.hidden||tick());setInterval(tick,60000);
 draw();
