@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mes pilules">
+<style>:root{padding-top:env(safe-area-inset-top,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<title>Mes pilules</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111733);--ink:light-dark(#17204d,#eef0ff);--soft:light-dark(#55608f,#aeb7e2);--top:light-dark(#2b46c8,#22358f);--line:light-dark(#d5daf0,#333e73);--done:light-dark(#e6eaff,#202b5e);--hot:light-dark(#ffd447,#ffd447);--act:light-dark(#2b46c8,#93a5ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+header,main{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header>*,main>*{max-width:680px;margin-inline:auto}
+header{background:var(--top);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:22px}
+h1{font-size:34px;line-height:1.05;font-weight:900;margin-block:0 14px}
+h2{font-size:24px;font-weight:900;line-height:1.15;margin-block:24px 4px}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#days button{font:inherit;color:#fff;background:#ffffff24;border:0;border-radius:12px;padding:6px 0 8px;min-height:62px;cursor:pointer;line-height:1.1}
+#days small{display:block;font-size:13px}#days b{font-size:20px;font-weight:900}
+#days i{display:block;height:5px;border-radius:3px;background:#ffffff40;margin:5px 7px 0;overflow:hidden}#days i span{display:block;height:100%;background:#ffd447}
+#days [aria-pressed=true]{background:#fff;color:#17204d}#days [aria-pressed=true] i{background:#cfd6f5}#days [aria-pressed=true] i span{background:#2b46c8}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#count{color:var(--soft);margin-block:0 12px}
+#list{display:grid;gap:10px}
+.dose{font:inherit;text-align:start;color:inherit;background:none;border:2px solid var(--line);border-radius:16px;padding:13px 14px;display:grid;grid-template-columns:74px minmax(0,1fr) 38px;gap:10px;align-items:center;width:100%;cursor:pointer}
+.dose time{font-weight:900;font-size:20px;white-space:nowrap}.dose strong{display:block;font-weight:900;font-size:18px}.dose span{color:var(--soft);font-size:15px;display:block}
+.box{width:36px;height:36px;border:3px solid var(--act);border-radius:10px;display:grid;place-items:center}
+.box svg{display:none;width:24px}.on .box{background:var(--act)}.on .box svg{display:block}
+.on{background:var(--done);border-color:transparent}.dose.on em{font-style:normal;font-weight:700;color:var(--act)}
+.next{border-color:var(--hot);border-width:4px}
+#ask{border:3px solid var(--hot);border-radius:16px;padding:14px;margin-block:0 12px}#ask p{margin:0 0 10px;font-weight:700}
+#ask button{font:700 16px Nunito,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--act);background:none;color:inherit;margin-inline-end:8px;cursor:pointer}
+#warn{background:#ffd447;color:#17204d;border-radius:12px;padding:12px;font-weight:700;margin-block:16px 0}
+ul{padding-left:20px;margin-block:8px 0}li{margin-bottom:8px}.foot{color:var(--soft);font-size:15px;padding-block:18px 40px;margin-block:0}
+</style>
+</head><body>
+<header><h1>Mes pilules</h1><div id="days" role="group" aria-label="Choisir le jour"></div></header>
+<main>
+<p id="warn" hidden>Ce navigateur ne garde pas les coches. Ouvre le lien dans Safari ou Chrome, hors du mode privé.</p>
+<h2 id="title"></h2><p id="count" aria-live="polite"></p>
+<div id="ask" hidden><p id="askt"></p><button id="yes">Oui</button><button id="no">Non</button></div>
+<div id="list"></div>
+<h2>À savoir</h2>
+<ul>
+<li><b>Tetra :</b> pas de lait, produits laitiers, antiacide, calcium, fer, magnésium ou zinc à moins de 2 heures. Grand verre d'eau. Ne pas se coucher pendant au moins 30 minutes. À éviter pendant une grossesse.</li>
+<li><b>Métronidazole :</b> aucun alcool pendant le traitement, ni pendant les 3 jours après.</li>
+<li><b>Bismuth :</b> selles ou langue noires, c'est normal.</li>
+<li><b>Dose oubliée :</b> la prendre dès qu'on y pense, sauf s'il est presque l'heure de la suivante. Ne jamais doubler.</li>
+<li><b>À confirmer avec le pharmacien :</b> le Tetra avec les repas. Le feuillet général dit « à jeun ». L'étiquette de la pharmacie passe avant cette page.</li>
+</ul>
+<p class="foot">Les coches restent seulement sur ce téléphone, dans ce navigateur. Cette page ne sonne pas : les rappels viennent du calendrier ou des alarmes.</p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id),KEY='pilules-v1',N=14;
+const T='2 Tetra + 2 bismuth',M='1 métronidazole',P='1 pantoprazole',C='Avec une collation';
+const S=[['7 h',7,M,C],['8 h 30',8.5,P,'30 min avant le déjeuner'],['9 h',9,T,'Avec le déjeuner, sans produits laitiers'],['13 h',13,T,'Avec le dîner, sans produits laitiers'],['15 h',15,M,C],['16 h 30',16.5,P,'30 min avant le souper'],['17 h',17,T,'Avec le souper, sans produits laitiers'],['20 h',20,T,'Avec une collation, sans produits laitiers'],['23 h',23,M,C]];
+const day=i=>new Date(2026,11,25+i);
+const now=()=>{const d=new Date(Date.now()-3*36e5);return Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-day(0))/864e5)};
+let st={},ok=true,today=now(),cur=Math.min(N-1,Math.max(0,today)),pend=null;
+const load=()=>{try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch{st={}}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{ok=false}};
+try{localStorage.setItem(KEY+'t','1');localStorage.removeItem(KEY+'t')}catch{ok=false}
+load();
+const k=(d,s)=>d+'-'+S[s][1],done=d=>S.filter((_,s)=>st[k(d,s)]).length;
+const hm=t=>{const d=new Date(t);return d.getHours()+' h '+String(d.getMinutes()).padStart(2,'0')};
+function draw(){
+ $('warn').hidden=ok;
+ $('days').innerHTML=Array.from({length:N},(_,i)=>{const d=day(i),n=done(i);return `<button data-d="${i}" aria-pressed="${i===cur}" aria-label="${d.toLocaleDateString('fr-CA',{weekday:'long',day:'numeric',month:'long'})}, ${n} sur 9"><small>${['dim','lun','mar','mer','jeu','ven','sam'][d.getDay()]}</small><b>${d.getDate()}</b><i><span style="width:${n/9*100}%"></span></i></button>`}).join('');
+ const l=day(cur).toLocaleDateString('fr-CA',{weekday:'long',day:'numeric',month:'long'});
+ $('title').textContent=(cur===today?'Aujourd’hui, ':'')+l;
+ const n=done(cur);$('count').textContent=n===9?'Tout est pris pour cette journée.':n+' prise'+(n>1?'s':'')+' sur 9';
+ const h=(Date.now()-day(cur))/36e5,nx=cur===today?S.findIndex((x,s)=>!st[k(cur,s)]&&x[1]>=h-1):-1;
+ $('list').innerHTML=S.map((x,s)=>{const t=st[k(cur,s)];return `<button class="dose ${t?'on':s===nx?'next':''}" data-s="${s}" aria-pressed="${!!t}"><time>${x[0]}</time><div><strong>${x[2]}</strong><span>${x[3]}</span>${t?`<em>Coché à ${hm(+t)}</em>`:''}</div><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg></div></button>`}).join('');
+ $('ask').hidden=!pend;
+}
+function flip(s){load();const q=k(cur,s);if(st[q])delete st[q];else st[q]=Date.now();pend=null;save();draw()}
+$('days').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.d;pend=null;draw()}};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=+b.dataset.s,q=k(cur,s),early=(Date.now()-day(cur))/36e5<S[s][1]-1;
+ if(st[q]||early){pend={s};$('askt').textContent=st[q]?`Enlever la coche de ${S[s][0]} ?`:`Cette prise est prévue plus tard, à ${S[s][0]}. La cocher quand même ?`;draw();$('ask').scrollIntoView({block:'center'});$('yes').focus()}else flip(s)};
+$('yes').onclick=()=>pend&&flip(pend.s);$('no').onclick=()=>{pend=null;draw()};
+const tick=()=>{const t=now();if(t!==today){if(cur===today)cur=Math.min(N-1,Math.max(0,t));today=t}if(!pend){load();draw()}};
+document.addEventListener('visibilitychange',()=>document.hidden||tick());setInterval(tick,60000);
+draw();
+}
+</script>
+</body></html>
